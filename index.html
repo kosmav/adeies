@@ -1094,6 +1094,8 @@ function buildSheet(r){
   var t=TYPES[r.type]||{l:r.type}, e=emp(r.employeeId);
   var ent=e?entitlement(e,r.type):0, used=e?usedDays(e.id,r.type,+r.from.slice(0,4)):0;
   var cb=function(on,txt){return '<span class="cb"><i class="'+(on?"on":"")+'"></i>'+txt+'</span>';};
+  // Απευθείας αίτηση στελέχους: δεν πέρασε ποτέ από προϊστάμενο, άρα το έντυπο δεν έχει ενότητα ούτε υπογραφή προϊσταμένου.
+  var direct=!r.sup&&r.status!=='pending_sup';
   var stage=function(d,title,name){
     if(!d) return '<section><h2>'+title+'</h2><div class="verdict">'+cb(false,"ΕΓΚΡΙΝΕΤΑΙ")+cb(false,"ΑΠΟΡΡΙΠΤΕΤΑΙ")+
       '<span style="margin-left:auto;font-size:8.5pt;color:#666">εκκρεμεί</span></div></section>';
@@ -1123,11 +1125,11 @@ function buildSheet(r){
     (r.cert?'<div class="fld full"><u>Δικαιολογητικό</u><strong>'+esc(r.cert)+'</strong></div>':'')+
     '<div class="fld full" style="border-bottom:0"><u>Αιτιολογία</u><strong>'+(esc(r.reason)||"—")+'</strong></div>'+
   '</div></section>'+
-  stage(r.sup,"Γ. Απόφαση προϊσταμένου",S.cfg.supervisor)+
-  stage(r.md,"Δ. Τελική έγκριση Διευθύνοντος Συμβούλου",S.cfg.md)+
-  '<div class="sigs">'+
+  (direct?'':stage(r.sup,"Γ. Απόφαση προϊσταμένου",S.cfg.supervisor))+
+  stage(r.md,(direct?"Γ":"Δ")+". Τελική έγκριση Διευθύνοντος Συμβούλου",S.cfg.md)+
+  '<div class="sigs"'+(direct?' style="grid-template-columns:1fr 1fr"':'')+'>'+
     '<div><u>Ο αιτών / Η αιτούσα</u><em>'+esc(r.employeeName)+'</em></div>'+
-    '<div><u>Ο Προϊστάμενος</u><em>'+esc(S.cfg.supervisor||"—")+'</em></div>'+
+    (direct?'':'<div><u>Ο Προϊστάμενος</u><em>'+esc(S.cfg.supervisor||"—")+'</em></div>')+
     '<div><u>Ο Διευθύνων Σύμβουλος</u><em>'+esc(S.cfg.md||"—")+'</em></div>'+
   '</div>'+
   '<div class="foot"><span>Αντίγραφο 1: εργαζόμενος &nbsp;·&nbsp; Αντίγραφο 2: αρχείο, συνημμένο στη γραπτή αίτηση</span>'+
