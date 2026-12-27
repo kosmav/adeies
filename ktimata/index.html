@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1F4E78">
+<title>Κτήματα Aroma — Εργασίες</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<style>
+:root{--b:#1F4E78;--g:#2E7D32;--bg:#F4F6F8;--card:#fff;--t:#1b1b1b;--m:#6b7280;--y:#FFF2CC;--r:#C62828}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,"Noto Naskh Arabic","Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--t);font-size:18px}
+header{background:var(--b);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;font-weight:700}
+header .ic{font-size:26px;background:none;border:0;color:#fff;padding:4px 8px}
+main{padding:12px;max-width:640px;margin:0 auto;padding-bottom:110px}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ur{direction:rtl;unicode-bidi:isolate;font-size:1.15em}
+.lbl{color:var(--m);font-size:14px;margin:0 0 6px}
+.q{font-size:20px;font-weight:700;margin:4px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opt{border:2px solid #d9dee5;border-radius:14px;background:#fff;padding:12px 8px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:16px;line-height:1.2;cursor:pointer}
+.opt .em{font-size:34px;line-height:1}
+.opt.sel{border-color:var(--g);background:#E8F5E9;font-weight:700}
+.opt .u{direction:rtl;font-size:17px}
+.opt .e{font-size:13px;color:var(--m)}
+.chip{display:flex;align-items:center;gap:10px;border:2px solid #d9dee5;border-radius:40px;padding:10px 14px;background:#fff;font-size:18px;cursor:pointer}
+.chip.sel{border-color:var(--g);background:#E8F5E9;font-weight:700}
+.av{width:38px;height:38px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hrs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.hrs .opt{min-height:60px;font-size:22px;font-weight:700}
+.btn{width:100%;border:0;border-radius:14px;padding:16px;font-size:20px;font-weight:700;color:#fff;background:var(--g);cursor:pointer}
+.btn.sec{background:#fff;color:var(--b);border:2px solid var(--b)}
+.btn.warn{background:var(--r)}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:10px}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#fff;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 8px rgba(0,0,0,.08);display:flex;gap:10px;max-width:640px;margin:0 auto}
+.entry{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eef0f3}
+.entry:last-child{border:0}
+.entry .em{font-size:30px}
+.entry .main{flex:1}
+.entry .who{font-weight:700}
+.entry .meta{color:var(--m);font-size:15px}
+.entry .del{border:0;background:none;font-size:22px;color:var(--m);padding:6px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--y)}
+.badge.ok{background:#E8F5E9;color:var(--g)}
+.badge.err{background:#FDECEA;color:var(--r)}
+input[type=text],input[type=number],input[type=date],input[type=url],input[type=password],select{width:100%;font-size:18px;padding:12px;border:2px solid #d9dee5;border-radius:12px;background:#fff}
+.steps{display:flex;gap:6px;margin-bottom:10px}
+.steps span{flex:1;height:6px;border-radius:3px;background:#d9dee5}
+.steps span.on{background:var(--g)}
+.hidden{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:#1b1b1b;color:#fff;padding:12px 18px;border-radius:12px;font-size:17px;z-index:9;opacity:0;transition:opacity .2s}
+.toast.show{opacity:1}
+.big{font-size:52px;text-align:center;margin:8px 0}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.datebar button{border:0;background:#eef0f3;border-radius:10px;font-size:22px;padding:6px 14px}
+.datebar .d{font-weight:700;font-size:19px;text-align:center}
+.list-admin .chip{justify-content:space-between}
+.small{font-size:14px;color:var(--m)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 4px;border-bottom:1px solid #eef0f3;text-align:left;vertical-align:top}
+th{color:var(--m);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <button class="ic" id="btnBack" style="visibility:hidden">‹</button>
+  <h1 id="title">🌿 Κτήματα</h1>
+  <div><button class="ic" id="btnOverview" title="Επισκόπηση">📋</button><button class="ic" id="btnSettings" title="Ρυθμίσεις">⚙️</button></div>
+</header>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Κτήματα Aroma Fresh Farms — καταγραφή εργασιών ανά ομάδα
+   Μία καταχώρηση = ομάδα εργατών × καλλιέργεια × εργασία × ώρες.
+   Αποθήκευση: τοπικά (localStorage) + αποστολή στη ροή Power Automate
+   (URL στις ρυθμίσεις). Λίστες επεξεργάσιμες από τις ρυθμίσεις (PIN).
+   ============================================================ */
+const VERSION = '1.0 · 27/12/2026';
+const DEF = {
+  pin: '1234',
+  flowUrl: '',
+  lang: 'both',            // 'ur' | 'el' | 'both'
+  defaultFarm: '',
+  farms: [
+    {id:'kastro', el:'Κάστρο', ur:'کاسترو', em:'🏰'},
+    {id:'avlonas', el:'Αυλώνας', ur:'آولوناس', em:'🌾'},
+    {id:'metafora', el:'Μεταφορά / όχημα', ur:'گاڑی / ٹرانسپورٹ', em:'🚚'}
+  ],
+  workers: [
+    {id:'selim', name:'Σελίμ', ur:'سلیم', farm:'kastro', lead:true},
+    {id:'erol', name:'Ερόλ', ur:'ایرول', farm:'avlonas', lead:true},
+    {id:'akram', name:'Ακράμ', ur:'اکرم', farm:'avlonas', lead:true},
+    {id:'afzal', name:'Αφζάλ', ur:'افضل', farm:'avlonas'},
+    {id:'gafar', name:'Γκαφάρ', ur:'غفار', farm:'avlonas'},
+    {id:'jabbar', name:'Τζαμπάρ', ur:'جبار', farm:'avlonas'},
+    {id:'extra1', name:'Έκτακτος 1', ur:'عارضی ۱', farm:''},
+    {id:'extra2', name:'Έκτακτος 2', ur:'عارضی ۲', farm:''}
+  ],
+  crops: [
+    {id:'kremmydaki', el:'Κρεμμυδάκι', ur:'ہرا پیاز', em:'🧅'},
+    {id:'spanaki', el:'Σπανάκι', ur:'پالک', em:'🥬'},
+    {id:'pantzari', el:'Παντζάρι', ur:'چقندر', em:'🟣'},
+    {id:'maintanos', el:'Μαϊντανός', ur:'اجمود', em:'🌿'},
+    {id:'anithos', el:'Άνηθος', ur:'سویا', em:'🌱'},
+    {id:'koliandros', el:'Κόλιανδρος', ur:'دھنیا', em:'☘️'},
+    {id:'dyosmos', el:'Δυόσμος', ur:'پودینہ', em:'🍃'},
+    {id:'vasilikos', el:'Βασιλικός', ur:'نیاز بو', em:'🪴'},
+    {id:'dentrolivano', el:'Δεντρολίβανο', ur:'روزمیری', em:'🌲'},
+    {id:'thymari', el:'Θυμάρι', ur:'تھائم', em:'🌾'},
+    {id:'chives', el:'Chives', ur:'چائیوز', em:'🧄'},
+    {id:'piperies', el:'Πιπεριές', ur:'مرچ', em:'🫑'},
+    {id:'genika', el:'Γενικά (όλο το κτήμα)', ur:'عام', em:'🌍'}
+  ],
+  tasks: [
+    {id:'fyteysi', el:'Φύτευση / σπορά', ur:'بوائی / پودے لگانا', em:'🌱'},
+    {id:'skalisma', el:'Σκάλισμα / βοτάνισμα', ur:'گوڈی / گھاس نکالنا', em:'⛏️'},
+    {id:'potisma', el:'Πότισμα', ur:'پانی دینا', em:'💧'},
+    {id:'lipansi', el:'Λίπανση / ψεκασμός', ur:'کھاد / سپرے', em:'🧪'},
+    {id:'kopsimo', el:'Κόψιμο / συγκομιδή', ur:'کٹائی', em:'✂️'},
+    {id:'fortosi', el:'Φόρτωση / μεταφορά', ur:'لوڈنگ / ٹرانسپورٹ', em:'🚚'},
+    {id:'trakter', el:'Τρακτέρ / προετοιμασία', ur:'ٹریکٹر / زمین تیار', em:'🚜'},
+    {id:'syntirisi', el:'Συντήρηση / επισκευές', ur:'مرمت', em:'🔧'},
+    {id:'allo', el:'Άλλο', ur:'دیگر', em:'➕'}
+  ]
+};
+const T = { // UI κείμενα
+  today:{el:'Σήμερα',ur:'آج'}, farm:{el:'Κτήμα',ur:'فارم'}, newEntry:{el:'Νέα καταχώρηση',ur:'نیا اندراج'},
+  who:{el:'Ποιοι δούλεψαν;',ur:'کون کام کیا؟'}, crop:{el:'Σε ποια καλλιέργεια;',ur:'کون سی فصل؟'}, task:{el:'Τι δουλειά;',ur:'کون سا کام؟'},
+  hours:{el:'Πόσες ώρες ο καθένας;',ur:'ہر ایک کتنے گھنٹے؟'}, kg:{el:'Κιλά (προαιρετικό)',ur:'کلو (اختیاری)'},
+  next:{el:'Επόμενο',ur:'آگے'}, back:{el:'Πίσω',ur:'پیچھے'}, save:{el:'Αποθήκευση',ur:'محفوظ کریں'}, saved:{el:'Αποθηκεύτηκε ✓',ur:'محفوظ ہو گیا ✓'},
+  entriesToday:{el:'Καταχωρήσεις ημέρας',ur:'آج کے اندراج'}, none:{el:'Καμία καταχώρηση ακόμη',ur:'ابھی کوئی اندراج نہیں'},
+  del:{el:'Διαγραφή;',ur:'حذف کریں؟'}, hoursShort:{el:'ώρες',ur:'گھنٹے'}, persons:{el:'άτομα',ur:'افراد'}, total:{el:'Σύνολο',ur:'کل'},
+  pending:{el:'εκκρεμεί αποστολή',ur:'بھیجنا باقی'}, sent:{el:'εστάλη',ur:'بھیج دیا'}, failed:{el:'αποτυχία αποστολής',ur:'بھیجنے میں ناکام'},
+  note:{el:'Σημείωση',ur:'نوٹ'}
+};
+const S = load();
+function load(){ try{ const s=JSON.parse(localStorage.getItem('ktimata.settings')||'null'); return Object.assign(JSON.parse(JSON.stringify(DEF)), s||{}); }catch(e){ return JSON.parse(JSON.stringify(DEF)); } }
+function saveS(){ localStorage.setItem('ktimata.settings', JSON.stringify(S)); }
+let E = JSON.parse(localStorage.getItem('ktimata.entries')||'[]');   // όλες οι καταχωρήσεις της συσκευής
+function saveE(){ localStorage.setItem('ktimata.entries', JSON.stringify(E)); }
+const $=s=>document.querySelector(s); const app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tx(k){ const o=T[k]; if(S.lang==='el') return esc(o.el); if(S.lang==='ur') return `<span class="ur">${esc(o.ur)}</span>`; return `${esc(o.el)} <span class="ur">${esc(o.ur)}</span>`; }
+function lab(o){ if(S.lang==='el') return `<div>${esc(o.el)}</div>`; if(S.lang==='ur') return `<div class="u">${esc(o.ur)}</div>`; return `<div class="u">${esc(o.ur)}</div><div class="e">${esc(o.el)}</div>`; }
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+const iso=d=>d.toISOString().slice(0,10); const fmt=s=>{const [y,m,d]=s.split('-');return `${d}/${m}/${y}`;};
+const by=(arr,id)=>arr.find(x=>x.id===id)||{el:'?',ur:'?',em:'❓',name:'?'};
+let state={view:'home', date:iso(new Date()), farm:S.defaultFarm||'', step:0, draft:null};
+
+/* ---------------- HOME ---------------- */
+function home(){
+  state.view='home'; $('#btnBack').style.visibility='hidden'; $('#title').textContent='🌿 Κτήματα';
+  const farmBtns=S.farms.filter(f=>f.id!=='metafora').map(f=>`<div class="opt ${state.farm===f.id?'sel':''}" data-farm="${f.id}"><div class="em">${f.em}</div>${lab(f)}</div>`).join('');
+  const d=new Date(state.date+'T12:00:00'); const dayEntries=E.filter(e=>e.date===state.date&&e.farm===state.farm);
+  const totalH=dayEntries.reduce((a,e)=>a+e.workers.length*e.hours,0);
+  app.innerHTML=`
+  <div class="card"><p class="lbl">${tx('farm')}</p><div class="grid">${farmBtns}</div></div>
+  <div class="card"><div class="datebar"><button id="dPrev">◀</button><div class="d">${state.date===iso(new Date())?tx('today')+'<br>':''}${fmt(state.date)}</div><button id="dNext" ${state.date>=iso(new Date())?'disabled':''}>▶</button></div></div>
+  <div class="card"><div class="q"><span>${tx('entriesToday')}</span><span class="small">${tx('total')}: ${totalH} ${tx('hoursShort')}</span></div>
+    ${dayEntries.length?dayEntries.map(entryRow).join(''):`<p class="small">${tx('none')}</p>`}</div>
+  <div class="bottom"><button class="btn" id="btnNew" ${state.farm?'':'disabled'}>＋ ${tx('newEntry')}</button></div>`;
+  app.querySelectorAll('[data-farm]').forEach(el=>el.onclick=()=>{state.farm=el.dataset.farm; S.defaultFarm=state.farm; saveS(); home();});
+  $('#dPrev').onclick=()=>{d.setDate(d.getDate()-1); state.date=iso(d); home();};
+  $('#dNext').onclick=()=>{d.setDate(d.getDate()+1); state.date=iso(d); home();};
+  $('#btnNew').onclick=()=>{state.draft={workers:[],crop:'',task:'',hours:8,kg:'',note:''}; state.step=0; wizard();};
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{ if(confirm(T.del.el+' / '+T.del.ur)){ const id=b.dataset.del; const e=E.find(x=>x.id===id); if(e){ e.deleted=true; e.status='pending'; sendEntry(e); } home(); }});
+}
+function entryRow(e){
+  const c=by(S.crops,e.crop), t=by(S.tasks,e.task);
+  const names=e.workers.map(w=>{const x=S.workers.find(y=>y.id===w); return x?x.name:w;}).join(', ');
+  const st=e.status==='sent'?`<span class="badge ok">${tx('sent')}</span>`:e.status==='failed'?`<span class="badge err">${tx('failed')}</span>`:`<span class="badge">${tx('pending')}</span>`;
+  return `<div class="entry"><div class="em">${c.em}${t.em}</div><div class="main"><div class="who">${esc(names)}</div>
+    <div class="meta">${esc(c.el)} · ${esc(t.el)} · ${e.hours} ${T.hoursShort.el} × ${e.workers.length}${e.kg?` · ${e.kg} kg`:''}${e.note?` · ${esc(e.note)}`:''} ${st}</div></div>
+    <button class="del" data-del="${e.id}">🗑</button></div>`;
+}
+
+/* ---------------- WIZARD ---------------- */
+function wizard(){
+  state.view='wizard'; $('#btnBack').style.visibility='visible'; $('#title').textContent=by(S.farms,state.farm).em+' '+by(S.farms,state.farm).el+' · '+fmt(state.date);
+  const d=state.draft; const steps=['who','crop','task','hours'];
+  const bar=`<div class="steps">${steps.map((s,i)=>`<span class="${i<=state.step?'on':''}"></span>`).join('')}</div>`;
+  let body='', canNext=false;
+  if(state.step===0){
+    const ws=S.workers.filter(w=>!w.farm||w.farm===state.farm||w.farm==='');
+    const others=S.workers.filter(w=>w.farm&&w.farm!==state.farm);
+    const chip=w=>`<div class="chip ${d.workers.includes(w.id)?'sel':''}" data-w="${w.id}"><div class="av">${esc(w.name.slice(0,2))}</div><div>${esc(w.name)} <span class="ur">${esc(w.ur||'')}</span></div></div>`;
+    body=`<div class="q"><span>${tx('who')}</span></div><div class="chips">${ws.map(chip).join('')}</div>
+      ${others.length?`<p class="lbl" style="margin-top:14px">— άλλο κτήμα / دوسرا فارم —</p><div class="chips">${others.map(chip).join('')}</div>`:''}`;
+    canNext=d.workers.length>0;
+  } else if(state.step===1){
+    body=`<div class="q"><span>${tx('crop')}</span></div><div class="grid3">${S.crops.map(c=>`<div class="opt ${d.crop===c.id?'sel':''}" data-c="${c.id}"><div class="em">${c.em}</div>${lab(c)}</div>`).join('')}</div>`; canNext=!!d.crop;
+  } else if(state.step===2){
+    body=`<div class="q"><span>${tx('task')}</span></div><div class="grid3">${S.tasks.map(c=>`<div class="opt ${d.task===c.id?'sel':''}" data-t="${c.id}"><div class="em">${c.em}</div>${lab(c)}</div>`).join('')}</div>`; canNext=!!d.task;
+  } else {
+    const hs=[1,2,3,4,5,6,7,8,9,10];
+    body=`<div class="q"><span>${tx('hours')}</span></div><div class="big">${d.hours} <span style="font-size:22px">${tx('hoursShort')}</span></div>
+      <div class="hrs">${hs.map(h=>`<div class="opt ${d.hours===h?'sel':''}" data-h="${h}">${h}</div>`).join('')}</div>
+      <div class="row" style="margin-top:8px"><button class="btn sec" id="hMinus">−½</button><button class="btn sec" id="hPlus">+½</button></div>
+      <p class="lbl" style="margin-top:14px">${tx('kg')}</p><input type="number" inputmode="decimal" id="kg" value="${esc(d.kg)}" placeholder="kg">
+      <p class="lbl" style="margin-top:10px">${tx('note')}</p><input type="text" id="note" value="${esc(d.note)}">
+      <div class="card" style="margin-top:12px;background:#E8F5E9"><b>${d.workers.length}</b> ${tx('persons')} × <b>${d.hours}</b> ${tx('hoursShort')} = <b>${(d.workers.length*d.hours).toFixed(1)}</b> ${tx('hoursShort')}<br>
+      ${by(S.crops,d.crop).em} ${esc(by(S.crops,d.crop).el)} · ${by(S.tasks,d.task).em} ${esc(by(S.tasks,d.task).el)}</div>`;
+    canNext=true;
+  }
+  app.innerHTML=`<div class="card">${bar}${body}</div>
+    <div class="bottom"><button class="btn sec" id="wBack">${state.step?tx('back'):'✕'}</button><button class="btn" id="wNext" ${canNext?'':'disabled'}>${state.step<3?tx('next')+' ›':'✓ '+tx('save')}</button></div>`;
+  app.querySelectorAll('[data-w]').forEach(el=>el.onclick=()=>{const id=el.dataset.w; const i=d.workers.indexOf(id); i>=0?d.workers.splice(i,1):d.workers.push(id); wizard();});
+  app.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{d.crop=el.dataset.c; state.step=2; wizard();});
+  app.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{d.task=el.dataset.t; state.step=3; wizard();});
+  app.querySelectorAll('[data-h]').forEach(el=>el.onclick=()=>{d.hours=+el.dataset.h; wizard();});
+  const hm=$('#hMinus'), hp=$('#hPlus'); if(hm){ hm.onclick=()=>{d.hours=Math.max(.5,d.hours-.5); d.kg=$('#kg').value; d.note=$('#note').value; wizard();}; hp.onclick=()=>{d.hours=Math.min(16,d.hours+.5); d.kg=$('#kg').value; d.note=$('#note').value; wizard();}; }
+  $('#wBack').onclick=()=>{ if(state.step===0) return home(); if(state.step===3){d.kg=$('#kg').value; d.note=$('#note').value;} state.step--; wizard(); };
+  $('#wNext').onclick=()=>{ if(state.step<3){ state.step++; return wizard(); } d.kg=$('#kg').value; d.note=$('#note').value.trim(); commit(); };
+  $('#btnBack').onclick=()=>$('#wBack').click();
+}
+function commit(){
+  const d=state.draft;
+  const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), ts:new Date().toISOString(), date:state.date, farm:state.farm, workers:d.workers.slice(), crop:d.crop, task:d.task, hours:d.hours, kg:d.kg?+d.kg:null, note:d.note||'', device:deviceName(), status:'pending'};
+  E.push(e); saveE(); toast(T.saved.el+' / '+T.saved.ur); sendEntry(e); home();
+}
+function deviceName(){ let n=localStorage.getItem('ktimata.device'); if(!n){ n='dev-'+Math.random().toString(36).slice(2,7); localStorage.setItem('ktimata.device',n);} return n; }
+
+/* ---------------- ΑΠΟΣΤΟΛΗ ΣΤΗ ΡΟΗ ---------------- */
+function payload(e){
+  const names=e.workers.map(w=>{const x=S.workers.find(y=>y.id===w); return x?x.name:w;});
+  return { id:e.id, timestamp:e.ts, date:e.date, farm:by(S.farms,e.farm).el, farm_id:e.farm, workers:names.join('; '), worker_ids:e.workers.join(';'), persons:e.workers.length,
+    crop:by(S.crops,e.crop).el, crop_id:e.crop, task:by(S.tasks,e.task).el, task_id:e.task, hours_each:e.hours, hours_total:+(e.hours*e.workers.length).toFixed(2), kg:e.kg, note:e.note, device:e.device, deleted:!!e.deleted, app_version:VERSION };
+}
+async function sendEntry(e){
+  if(!S.flowUrl){ e.status='pending'; saveE(); return; }
+  try{ const r=await fetch(S.flowUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(e))}); e.status=r.ok?'sent':'failed'; }
+  catch(err){ e.status='failed'; }
+  saveE(); if(state.view==='home') home();
+}
+async function syncAll(){ const p=E.filter(e=>e.status!=='sent'); for(const e of p) await sendEntry(e); toast(`Συγχρονισμός: ${E.filter(e=>e.status==='sent').length}/${E.length}`); }
+window.addEventListener('online',()=>syncAll());
+
+/* ---------------- ΕΠΙΣΚΟΠΗΣΗ (ελληνικά) ---------------- */
+function overview(){
+  state.view='overview'; $('#btnBack').style.visibility='visible'; $('#title').textContent='📋 Επισκόπηση'; $('#btnBack').onclick=home;
+  const days=[...new Set(E.filter(e=>!e.deleted).map(e=>e.date))].sort().reverse().slice(0,14);
+  const rows=days.map(day=>{ const es=E.filter(e=>e.date===day&&!e.deleted); const tot=es.reduce((a,e)=>a+e.hours*e.workers.length,0);
+    return `<div class="card"><div class="q"><span>${fmt(day)}</span><span class="small">${tot.toFixed(1)} ώρες</span></div><table><tr><th>Κτήμα</th><th>Ποιοι</th><th>Καλλιέργεια</th><th>Εργασία</th><th>Ώρες</th><th>kg</th></tr>
+      ${es.map(e=>`<tr><td>${by(S.farms,e.farm).em}</td><td>${esc(e.workers.map(w=>(S.workers.find(y=>y.id===w)||{name:w}).name).join(', '))}</td><td>${esc(by(S.crops,e.crop).el)}</td><td>${esc(by(S.tasks,e.task).el)}</td><td>${e.hours}×${e.workers.length}</td><td>${e.kg??''}</td></tr>`).join('')}</table></div>`; }).join('');
+  const pend=E.filter(e=>e.status!=='sent').length;
+  app.innerHTML=`<div class="card"><div class="row"><button class="btn sec" id="btnSync">🔄 Αποστολή εκκρεμών (${pend})</button><button class="btn sec" id="btnCsv">⬇ CSV</button></div>
+    <p class="small" style="margin:10px 0 0">${S.flowUrl?'Ροή Power Automate: ενεργή':'⚠️ Δεν έχει οριστεί ροή Power Automate — οι καταχωρήσεις μένουν στη συσκευή (Ρυθμίσεις).'}</p></div>${rows||'<div class="card small">Καμία καταχώρηση.</div>'}`;
+  $('#btnSync').onclick=syncAll;
+  $('#btnCsv').onclick=()=>{ const h=['id','date','farm','workers','persons','crop','task','hours_each','hours_total','kg','note','device','status']; const lines=[h.join(';')].concat(E.filter(e=>!e.deleted).map(e=>{const p=payload(e); return [p.id,p.date,p.farm,p.workers,p.persons,p.crop,p.task,p.hours_each,p.hours_total,p.kg??'',p.note.replace(/;/g,','),p.device,e.status].join(';');}));
+    const blob=new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'}); const f=new File([blob],`ktimata_${iso(new Date())}.csv`,{type:'text/csv'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})) navigator.share({files:[f],title:'Εργατοώρες κτημάτων'}); else { const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=f.name; a.click(); } };
+}
+
+/* ---------------- ΡΥΘΜΙΣΕΙΣ (PIN) ---------------- */
+function settings(){
+  const pin=prompt('PIN:'); if(pin!==S.pin){ if(pin!==null) toast('Λάθος PIN'); return; }
+  state.view='settings'; $('#btnBack').style.visibility='visible'; $('#title').textContent='⚙️ Ρυθμίσεις'; $('#btnBack').onclick=home;
+  const wl=S.workers.map(w=>`<div class="chip"><span><span class="av" style="display:inline-flex;margin-right:8px">${esc(w.name.slice(0,2))}</span>${esc(w.name)} <span class="ur">${esc(w.ur||'')}</span> <span class="small">· ${w.farm?by(S.farms,w.farm).el:'όλα'}${w.lead?' · επικεφαλής':''}</span></span><button class="del" data-rmw="${w.id}">✖</button></div>`).join('');
+  const listEd=(arr,key)=>arr.map(c=>`<div class="chip"><span>${c.em} ${esc(c.el)} <span class="ur">${esc(c.ur)}</span></span><button class="del" data-rm="${key}:${c.id}">✖</button></div>`).join('');
+  app.innerHTML=`
+  <div class="card list-admin"><div class="q"><span>👷 Εργάτες</span></div><div class="chips" style="flex-direction:column">${wl}</div>
+    <p class="lbl" style="margin-top:12px">Προσθήκη</p>
+    <input type="text" id="nwName" placeholder="Όνομα (ελληνικά)"><div style="height:8px"></div>
+    <input type="text" id="nwUr" placeholder="نام (اردو) — προαιρετικό" dir="rtl"><div style="height:8px"></div>
+    <select id="nwFarm"><option value="">Όλα τα κτήματα</option>${S.farms.filter(f=>f.id!=='metafora').map(f=>`<option value="${f.id}">${f.em} ${esc(f.el)}</option>`).join('')}</select><div style="height:8px"></div>
+    <button class="btn sec" id="addW">＋ Προσθήκη εργάτη</button></div>
+  <div class="card list-admin"><div class="q"><span>🌿 Καλλιέργειες</span></div><div class="chips" style="flex-direction:column">${listEd(S.crops,'crops')}</div>
+    <div class="row" style="margin-top:10px"><input type="text" id="ncEm" placeholder="🌿" style="flex:0 0 70px"><input type="text" id="ncEl" placeholder="Ελληνικά"></div><div style="height:8px"></div><input type="text" id="ncUr" placeholder="اردو" dir="rtl"><div style="height:8px"></div><button class="btn sec" id="addC">＋ Προσθήκη καλλιέργειας</button></div>
+  <div class="card list-admin"><div class="q"><span>🛠 Εργασίες</span></div><div class="chips" style="flex-direction:column">${listEd(S.tasks,'tasks')}</div>
+    <div class="row" style="margin-top:10px"><input type="text" id="ntEm" placeholder="🛠" style="flex:0 0 70px"><input type="text" id="ntEl" placeholder="Ελληνικά"></div><div style="height:8px"></div><input type="text" id="ntUr" placeholder="اردو" dir="rtl"><div style="height:8px"></div><button class="btn sec" id="addT">＋ Προσθήκη εργασίας</button></div>
+  <div class="card"><div class="q"><span>🔗 Αποστολή δεδομένων</span></div><p class="lbl">URL ροής Power Automate (HTTP trigger)</p><input type="url" id="flow" value="${esc(S.flowUrl)}" placeholder="https://prod-xx.westeurope.logic.azure.com/..."><div style="height:8px"></div>
+    <p class="lbl">Γλώσσα οθόνης</p><select id="lang"><option value="both" ${S.lang==='both'?'selected':''}>Ελληνικά + اردو</option><option value="ur" ${S.lang==='ur'?'selected':''}>اردو</option><option value="el" ${S.lang==='el'?'selected':''}>Ελληνικά</option></select><div style="height:8px"></div>
+    <p class="lbl">Νέο PIN</p><input type="password" id="pin" placeholder="(κενό = χωρίς αλλαγή)" inputmode="numeric"><div style="height:10px"></div>
+    <button class="btn" id="saveSet">Αποθήκευση ρυθμίσεων</button><div style="height:8px"></div>
+    <div class="row"><button class="btn sec" id="expSet">⬇ Εξαγωγή λιστών</button><button class="btn sec" id="impSet">⬆ Εισαγωγή λιστών</button></div>
+    <p class="small" style="margin-top:10px">Έκδοση ${VERSION} · Συσκευή ${deviceName()} · ${E.length} καταχωρήσεις στη συσκευή</p></div>`;
+  app.querySelectorAll('[data-rmw]').forEach(b=>b.onclick=()=>{ const w=by(S.workers,b.dataset.rmw); if(confirm(`Αφαίρεση «${w.name}» από τη λίστα; (οι παλιές καταχωρήσεις μένουν)`)){ S.workers=S.workers.filter(x=>x.id!==b.dataset.rmw); saveS(); settings_re(); }});
+  app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{ const [k,id]=b.dataset.rm.split(':'); if(confirm('Αφαίρεση;')){ S[k]=S[k].filter(x=>x.id!==id); saveS(); settings_re(); }});
+  $('#addW').onclick=()=>{ const n=$('#nwName').value.trim(); if(!n) return toast('Γράψε όνομα'); S.workers.push({id:'w'+Date.now().toString(36), name:n, ur:$('#nwUr').value.trim(), farm:$('#nwFarm').value}); saveS(); toast('Προστέθηκε: '+n); settings_re(); };
+  $('#addC').onclick=()=>{ const n=$('#ncEl').value.trim(); if(!n) return toast('Γράψε όνομα'); S.crops.splice(S.crops.length-1,0,{id:'c'+Date.now().toString(36), el:n, ur:$('#ncUr').value.trim()||n, em:$('#ncEm').value.trim()||'🌿'}); saveS(); settings_re(); };
+  $('#addT').onclick=()=>{ const n=$('#ntEl').value.trim(); if(!n) return toast('Γράψε όνομα'); S.tasks.splice(S.tasks.length-1,0,{id:'t'+Date.now().toString(36), el:n, ur:$('#ntUr').value.trim()||n, em:$('#ntEm').value.trim()||'🛠'}); saveS(); settings_re(); };
+  $('#saveSet').onclick=()=>{ S.flowUrl=$('#flow').value.trim(); S.lang=$('#lang').value; const p=$('#pin').value.trim(); if(p) S.pin=p; saveS(); toast('Αποθηκεύτηκε'); if(S.flowUrl) syncAll(); home(); };
+  $('#expSet').onclick=()=>{ const blob=new Blob([JSON.stringify({farms:S.farms,workers:S.workers,crops:S.crops,tasks:S.tasks},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ktimata_listes.json'; a.click(); };
+  $('#impSet').onclick=()=>{ const i=document.createElement('input'); i.type='file'; i.accept='.json'; i.onchange=async()=>{ try{ const j=JSON.parse(await i.files[0].text()); ['farms','workers','crops','tasks'].forEach(k=>{ if(Array.isArray(j[k])) S[k]=j[k]; }); saveS(); toast('Οι λίστες ενημερώθηκαν'); settings_re(); }catch(e){ toast('Μη έγκυρο αρχείο'); } }; i.click(); };
+}
+function settings_re(){ const p=S.pin; S.pin=p; const old=window.prompt; window.prompt=()=>p; settings(); window.prompt=old; }
+
+/* ---------------- NAV ---------------- */
+$('#btnSettings').onclick=settings; $('#btnOverview').onclick=overview; $('#btnBack').onclick=home;
+if(!state.farm && S.farms.length) state.farm='';
+home();
+if(S.flowUrl) syncAll();
+</script>
+</body>
+</html>
