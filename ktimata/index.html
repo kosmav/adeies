@@ -86,7 +86,7 @@ th{color:var(--m);font-weight:600}
    Αποθήκευση: τοπικά (localStorage) + αποστολή στη ροή Power Automate
    (URL στις ρυθμίσεις). Λίστες επεξεργάσιμες από τις ρυθμίσεις (PIN).
    ============================================================ */
-const VERSION = '1.3 · 27/12/2026';
+const VERSION = '1.4 · 27/12/2026';
 const DEF = {
   pin: '1234',
   flowUrl: '',
@@ -258,7 +258,7 @@ function payload(e){
 }
 async function sendEntry(e){
   if(!S.flowUrl){ e.status='pending'; saveE(); return; }
-  try{ const r=await fetch(S.flowUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload(e))}); e.status=r.ok?'sent':'failed'; }
+  try{ const r=await fetch(S.flowUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload(e))}); e.status=r.ok?'sent':'failed'; }
   catch(err){ e.status='failed'; }
   saveE(); if(state.view==='home') home();
 }
