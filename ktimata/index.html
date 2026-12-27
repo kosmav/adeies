@@ -17,6 +17,7 @@
 body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,"Noto Naskh Arabic","Noto Sans Arabic","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--t);font-size:18px}
 header{background:var(--b);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
 header h1{font-size:19px;margin:0;font-weight:700}
+.ver{position:fixed;right:8px;bottom:calc(84px + env(safe-area-inset-bottom));font-size:11px;color:#6b7280;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:6px;z-index:6;pointer-events:none}
 header .ic{font-size:26px;background:none;border:0;color:#fff;padding:4px 8px}
 main{padding:12px;max-width:640px;margin:0 auto;padding-bottom:110px}
 .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -78,6 +79,7 @@ th{color:var(--m);font-weight:600}
 </header>
 <main id="app"></main>
 <div class="toast" id="toast"></div>
+<div class="ver" id="ver"></div>
 
 <script>
 /* ============================================================
@@ -86,7 +88,7 @@ th{color:var(--m);font-weight:600}
    Αποθήκευση: τοπικά (localStorage) + αποστολή στη ροή Power Automate
    (URL στις ρυθμίσεις). Λίστες επεξεργάσιμες από τις ρυθμίσεις (PIN).
    ============================================================ */
-const VERSION = '1.4 · 27/12/2026';
+const VERSION = '1.5 · 27/12/2026';
 const DEF = {
   pin: '1234',
   flowUrl: '',
@@ -152,7 +154,7 @@ const T = { // UI κείμενα
 };
 const S = load();
 function load(){ try{ const s=JSON.parse(localStorage.getItem('ktimata.settings')||'null'); const o=Object.assign(JSON.parse(JSON.stringify(DEF)), s||{}); if(!Array.isArray(o.profiles)||!o.profiles.length) o.profiles=JSON.parse(JSON.stringify(DEF.profiles)); return o; }catch(e){ return JSON.parse(JSON.stringify(DEF)); } }
-function saveS(){ if(S.lang==='both') S.lang='auto'; localStorage.setItem('ktimata.settings', JSON.stringify(S)); }
+function saveS(){ if(S.lang==='both') S.lang='auto'; const vb=document.getElementById('ver'); if(vb) vb.textContent='v'+VERSION.split(' ')[0]+' · '+((S.flowUrl)?'🔗':'⚠️'); localStorage.setItem('ktimata.settings', JSON.stringify(S)); }
 let E = JSON.parse(localStorage.getItem('ktimata.entries')||'[]');   // όλες οι καταχωρήσεις της συσκευής
 function saveE(){ localStorage.setItem('ktimata.entries', JSON.stringify(E)); }
 const $=s=>document.querySelector(s); const app=$('#app');
@@ -324,6 +326,7 @@ function settings(){
 }
 function settings_re(){ const p=S.pin; S.pin=p; const old=window.prompt; window.prompt=()=>p; settings(); window.prompt=old; }
 
+$('#ver').textContent='v'+VERSION.split(' ')[0]+' · '+((S.flowUrl)?'🔗':'⚠️');
 /* ---------------- NAV ---------------- */
 $('#btnSettings').onclick=settings; $('#btnOverview').onclick=overview; $('#btnBack').onclick=home;
 if(!state.farm && S.farms.length) state.farm='';
